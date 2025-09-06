@@ -1,0 +1,310 @@
+:root {
+    --primary-color: #ffb300;
+    --secondary-color: #e65100;
+    --text-color: #4e342e;
+    --bg-color: #fffde7;
+    --card-bg: rgba(255, 253, 247, 0.95);
+    --green-confirm: #4caf50;
+    --green-confirm-dark: #388e3c;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-image: url('background.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#invitation-card {
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border: 5px solid var(--secondary-color);
+    transform: scale(0);
+    opacity: 0;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s ease;
+}
+
+#invitation-card.visible {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.leaves {
+    position: absolute;
+    width: 100px;
+    opacity: 0.8;
+    pointer-events: none;
+}
+.top-left { top: -10px; left: -10px; }
+.top-right { top: -10px; right: -10px; transform: scaleX(-1); }
+.bottom-left { bottom: -10px; left: -10px; transform: scaleY(-1); }
+.bottom-right { bottom: -10px; right: -10px; transform: scale(-1, -1); }
+
+.header #simba {
+    width: 120px;
+    margin-bottom: 10px;
+    animation: bounce 2s infinite;
+}
+
+.header .intro-text {
+    font-size: 1.2em;
+    margin: 0;
+}
+
+.header h1 {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 4em;
+    color: var(--secondary-color);
+    margin: 0;
+    text-shadow: 3px 3px #fff, 5px 5px var(--primary-color);
+}
+
+.content {
+    margin-top: 20px;
+}
+
+.details {
+    margin: 20px 0;
+    text-align: left;
+    display: inline-block;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.detail-item .icon {
+    font-size: 1.5em;
+    margin-right: 10px;
+}
+
+.map-button, #rsvp-button {
+    font-family: 'Luckiest Guy', cursive;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px;
+    border-bottom: 4px solid #d48a06;
+}
+
+.map-button:hover, #rsvp-button:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+.map-button:active, #rsvp-button:active {
+    transform: translateY(1px);
+}
+
+#rsvp-button {
+    background-color: var(--green-confirm);
+    border-bottom-color: var(--green-confirm-dark);
+}
+
+#rsvp-button:hover {
+    background-color: #43a047;
+}
+
+/* Character styles */
+.character {
+    position: absolute;
+    width: 85px;
+    bottom: 20px;
+    pointer-events: none;
+    animation: sideSway 3s ease-in-out infinite alternate;
+}
+
+.timon {
+    left: 15px;
+}
+
+.pumbaa {
+    right: 15px;
+    animation-delay: 0.3s;
+}
+
+/* Animations */
+.animate-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.8s forwards;
+}
+
+.header h1 { animation-delay: 0.2s; }
+.content { animation-delay: 0.4s; }
+.footer { animation-delay: 0.6s; }
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-20px); }
+    60% { transform: translateY(-10px); }
+}
+
+@keyframes sideSway {
+    from {
+        transform: translateX(-5px) rotate(-4deg);
+    }
+    to {
+        transform: translateX(5px) rotate(4deg);
+    }
+}
+
+/* Modal Styles */
+.modal-hidden {
+    display: none;
+}
+#rsvp-modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#rsvp-modal.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: var(--bg-color);
+    padding: 20px;
+    border: 2px solid var(--secondary-color);
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+#rsvp-modal.visible .modal-content {
+    transform: scale(1);
+}
+
+.modal-content h2 {
+    font-family: 'Luckiest Guy', cursive;
+    color: var(--secondary-color);
+}
+
+.modal-content input {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin: 15px 0;
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+}
+
+#confirm-button {
+    font-family: 'Luckiest Guy', cursive;
+    background-color: var(--green-confirm);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border-bottom: 3px solid var(--green-confirm-dark);
+}
+
+#confirm-button:hover {
+    background-color: #43a047;
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.close-button:hover,
+.close-button:focus {
+    color: var(--text-color);
+}
+
+/* Audio Control */
+#audio-control {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 2000;
+}
+#audio-control.hidden {
+    display: none;
+}
+#mute-button {
+    background: rgba(255,255,255,0.7);
+    border: 2px solid var(--secondary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Start Screen */
+#click-to-start {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 1.5em;
+    font-family: 'Luckiest Guy', cursive;
+    z-index: 3000;
+    cursor: pointer;
+    transition: opacity 0.5s ease;
+}
+#click-to-start.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
